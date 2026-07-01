@@ -8,6 +8,7 @@ const menuItems = [
     description:
       "Smash burger de angus, queijo cheddar americano, alface crocante, tomate, pickles e molho da casa",
     price: "€8.90",
+    image: "/burguers/classic-bun.png",
   },
   {
     tag: "PICANTE",
@@ -15,6 +16,7 @@ const menuItems = [
     description:
       "Dois smash burgers, queijo duplo derretido, jalapeños frescos, cebola caramelizada e molho inferno",
     price: "€12.90",
+    image: "/burguers/double-inferno.png",
   },
   {
     tag: "PREMIUM",
@@ -22,6 +24,7 @@ const menuItems = [
     description:
       "Blend de costela e peito, bacon artesanal, queijo suíço, cogumelos salteados e aioli de alho negro",
     price: "€14.90",
+    image: "/burguers/grill-master.png",
   },
   {
     tag: "ESPECIAL DA CASA",
@@ -29,6 +32,7 @@ const menuItems = [
     description:
       "Pork belly confitado, pimentos assados, queijo defumado, rúcula e mostarda de Dijon",
     price: "€13.50",
+    image: "/burguers/smoke-and-fire.png",
   },
 ];
 
@@ -147,62 +151,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── MENU ─────────────────────────────────────────── */}
-      <section id="menu" className="py-24 bg-surface">
-        <div className="max-w-7xl mx-auto px-6">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <p className="text-brand font-heading text-[11px] tracking-[0.45em] mb-3">
-              — O NOSSO MENU —
-            </p>
-            <h2
-              className="font-heading font-bold text-snow"
-              style={{ fontSize: "clamp(3rem, 8vw, 5rem)" }}
-            >
-              OS CLÁSSICOS
-            </h2>
-            <div className="w-12 h-[2px] bg-brand mx-auto mt-6" />
-          </div>
-
-          {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {menuItems.map((item) => (
-              <div
-                key={item.name}
-                className="group bg-panel border border-edge p-7 hover:border-brand/30 hover:bg-lift transition-all duration-300"
-              >
-                <div className="w-6 h-[2px] bg-brand mb-5 group-hover:w-14 transition-all duration-500" />
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <div>
-                    <span className="text-brand/60 text-[9px] font-semibold tracking-[0.35em]">
-                      {item.tag}
-                    </span>
-                    <h3 className="font-heading font-bold text-2xl text-snow mt-1">
-                      {item.name}
-                    </h3>
-                  </div>
-                  <span className="font-heading font-bold text-2xl text-brand shrink-0 pt-5">
-                    {item.price}
-                  </span>
-                </div>
-                <p className="text-ash text-sm leading-relaxed">{item.description}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Full menu CTA */}
-          <div className="text-center mt-14">
-            <p className="text-ash text-sm mb-5">E muito mais para descobrir…</p>
-            <a
-              href="#"
-              className="inline-flex items-center border border-brand text-brand text-[11px] font-heading font-semibold tracking-[0.25em] px-10 py-4 hover:bg-brand hover:text-deep transition-all duration-200"
-            >
-              MENU COMPLETO
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* ── ABOUT ────────────────────────────────────────── */}
       <section id="sobre" className="py-24 bg-deep">
         <div className="max-w-7xl mx-auto px-6">
@@ -277,6 +225,78 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── MENU ─────────────────────────────────────────── */}
+      <section id="menu" className="py-24 bg-surface">
+        <div className="max-w-7xl mx-auto px-6">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <p className="text-brand font-heading text-[11px] tracking-[0.45em] mb-3">
+              — O NOSSO MENU —
+            </p>
+            <h2
+              className="font-heading font-bold text-snow"
+              style={{ fontSize: "clamp(3rem, 8vw, 5rem)" }}
+            >
+              OS CLÁSSICOS
+            </h2>
+            <div className="w-12 h-[2px] bg-brand mx-auto mt-6" />
+          </div>
+
+          {/* Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {menuItems.map((item) => (
+              <div
+                key={item.name}
+                className="group bg-panel border border-edge hover:border-brand/30 hover:bg-lift transition-all duration-300 flex flex-col md:flex-row overflow-hidden"
+              >
+                {/* Imagem topo (mobile) / esquerda (desktop) */}
+                <div className="relative h-48 md:h-auto md:w-52 shrink-0 bg-deep overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 208px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+                {/* Conteúdo direita */}
+                <div className="flex flex-col p-6 flex-1 min-w-0">
+                  <div className="w-6 h-[2px] bg-brand mb-4 group-hover:w-14 transition-all duration-500" />
+                  <div className="flex items-start justify-between gap-4 mb-2">
+                    <div>
+                      <span className="text-brand/60 text-[9px] font-semibold tracking-[0.35em]">
+                        {item.tag}
+                      </span>
+                      <h3 className="font-heading font-bold text-xl text-snow mt-1">
+                        {item.name}
+                      </h3>
+                    </div>
+                    <span className="font-heading font-bold text-2xl text-brand shrink-0 pt-4">
+                      {item.price}
+                    </span>
+                  </div>
+                  <p className="text-ash text-sm leading-relaxed">{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Full menu CTA */}
+          <div className="text-center mt-14">
+            <p className="text-ash text-sm mb-5">E muito mais para descobrir…</p>
+            <a
+              href="https://cardápio.app/grill-and-bun"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center border border-brand text-brand text-[11px] font-heading font-semibold tracking-[0.25em] px-10 py-4 hover:bg-brand hover:text-deep transition-all duration-200"
+            >
+              MENU COMPLETO
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA BANNER ───────────────────────────────────── */}
       <section className="py-24 bg-surface relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,_rgba(230,57,70,0.06)_0%,_transparent_70%)]" />
@@ -301,7 +321,7 @@ export default function Home() {
               href="#"
               className="bg-flame text-snow px-11 py-4 font-heading font-semibold text-[11px] tracking-[0.25em] hover:brightness-110 transition-all duration-200"
             >
-              ENCOMENDAR AGORA
+              VER MENU
             </a>
             <a
               href="#localizacao"
@@ -313,8 +333,88 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── CONTACTO ─────────────────────────────────────── */}
+      <section id="contacto" className="py-24 bg-deep">
+        <div className="max-w-7xl mx-auto px-6">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <p className="text-brand font-heading text-[11px] tracking-[0.45em] mb-3">
+              — ONDE ESTAMOS —
+            </p>
+            <h2
+              className="font-heading font-bold text-snow"
+              style={{ fontSize: "clamp(3rem, 8vw, 5rem)" }}
+            >
+              CONTACTO
+            </h2>
+            <div className="w-12 h-[2px] bg-brand mx-auto mt-6" />
+          </div>
+
+          {/* Grid: info + mapa */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+            {/* Info */}
+            <div className="flex flex-col gap-10">
+              <div>
+                <h4 className="font-heading font-semibold text-snow text-[11px] tracking-[0.25em] mb-4">
+                  MORADA
+                </h4>
+                <p className="text-ash text-base leading-relaxed">
+                  Rua da Brasa, 42
+                  <br />
+                  1200-001 Lisboa
+                  <br />
+                  Portugal
+                </p>
+              </div>
+              <div>
+                <h4 className="font-heading font-semibold text-snow text-[11px] tracking-[0.25em] mb-4">
+                  TELEFONE
+                </h4>
+                <a
+                  href="tel:+351910000000"
+                  className="text-brand text-base hover:underline"
+                >
+                  +351 910 000 000
+                </a>
+              </div>
+              <div id="localizacao">
+                <h4 className="font-heading font-semibold text-snow text-[11px] tracking-[0.25em] mb-4">
+                  HORÁRIO
+                </h4>
+                <ul className="space-y-3 text-ash text-base">
+                  {[
+                    ["Seg – Sex", "12:00 – 23:00"],
+                    ["Sábado", "11:00 – 00:00"],
+                    ["Domingo", "11:00 – 22:00"],
+                  ].map(([day, hours]) => (
+                    <li key={day} className="flex justify-between gap-4 max-w-xs">
+                      <span>{day}</span>
+                      <span>{hours}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Mapa */}
+            <div className="min-h-80 lg:min-h-0 border-4 border-brand overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps?q=Rua+da+Brasa+42+Lisboa+Portugal&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: "360px" }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Localização Grill and Bun"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── FOOTER ───────────────────────────────────────── */}
-      <footer id="contacto" className="bg-deep border-t border-edge">
+      <footer className="bg-deep border-t border-edge">
         <div className="max-w-7xl mx-auto px-6 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {/* Brand */}
@@ -352,7 +452,7 @@ export default function Home() {
             </div>
 
             {/* Horário */}
-            <div id="localizacao">
+            <div>
               <h4 className="font-heading font-semibold text-snow text-[11px] tracking-[0.25em] mb-5">
                 HORÁRIO
               </h4>

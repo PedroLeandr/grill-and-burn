@@ -62,7 +62,7 @@ export default function Navbar() {
           href="#menu"
           className="hidden md:inline-flex items-center bg-flame text-snow text-[11px] font-heading font-semibold tracking-[0.22em] px-6 py-3 hover:brightness-110 transition-all duration-200"
         >
-          ENCOMENDAR
+          VER MENU
         </a>
 
         {/* Mobile toggle */}
@@ -111,7 +111,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className="bg-flame text-snow text-[11px] font-heading font-semibold tracking-[0.22em] text-center py-4 mt-2"
           >
-            ENCOMENDAR
+            VER MENU
           </a>
         </nav>
       </div>
