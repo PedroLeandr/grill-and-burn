@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #1F1F1F;
+  --color-deep: #121212;
+  --color-brand: #D4A017;
+  --color-flame: #E63946;
+  --color-snow: #F5F5F5;
+  --color-ash: #B8B8B8;
+  --color-edge: #2E2E2E;
+  --color-panel: #252525;
+  --color-lift: #313131;
+  --color-divider: #3A3A3A;
+
+  --font-heading: var(--font-oswald);
+  --font-sans: var(--font-inter);
+
+  --animate-marquee: marquee 35s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #1F1F1F;
+  color: #F5F5F5;
+}
