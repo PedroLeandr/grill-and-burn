@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
+import LoadingScreen from "@/components/LoadingScreen";
+import Reveal from "@/components/Reveal";
 
 const menuItems = [
   {
@@ -49,6 +51,7 @@ const marqueeText =
 export default function Home() {
   return (
     <div className="bg-surface text-snow min-h-screen">
+      <LoadingScreen />
       <Navbar />
 
       {/* ── HERO ─────────────────────────────────────────── */}
@@ -137,15 +140,15 @@ export default function Home() {
       <section className="bg-panel border-b border-edge py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map(({ value, label }) => (
-              <div key={label} className="text-center">
+            {stats.map(({ value, label }, i) => (
+              <Reveal key={label} delay={i * 80} className="text-center">
                 <p className="font-heading font-bold text-3xl text-brand">
                   {value}
                 </p>
                 <p className="text-ash text-[10px] tracking-[0.2em] mt-1.5">
                   {label.toUpperCase()}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -156,7 +159,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Visual */}
-            <div className="relative flex items-center justify-center order-2 lg:order-1">
+            <Reveal
+              direction="left"
+              className="relative flex items-center justify-center order-2 lg:order-1"
+            >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,160,23,0.12)_0%,_transparent_65%)]" />
               <div className="relative bg-panel border border-edge p-12 max-w-sm w-full text-center">
                 <Image
@@ -175,10 +181,10 @@ export default function Home() {
                   — FUNDADOR, GRILL AND BUN
                 </p>
               </div>
-            </div>
+            </Reveal>
 
             {/* Text */}
-            <div className="order-1 lg:order-2">
+            <Reveal direction="right" className="order-1 lg:order-2">
               <p className="text-brand font-heading text-[11px] tracking-[0.45em] mb-4">
                 — A NOSSA HISTÓRIA —
               </p>
@@ -220,7 +226,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -229,7 +235,7 @@ export default function Home() {
       <section id="menu" className="py-24 bg-surface">
         <div className="max-w-7xl mx-auto px-6">
           {/* Header */}
-          <div className="text-center mb-16">
+          <Reveal className="text-center mb-16">
             <p className="text-brand font-heading text-[11px] tracking-[0.45em] mb-3">
               — O NOSSO MENU —
             </p>
@@ -240,67 +246,66 @@ export default function Home() {
               OS CLÁSSICOS
             </h2>
             <div className="w-12 h-[2px] bg-brand mx-auto mt-6" />
-          </div>
+          </Reveal>
 
           {/* Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {menuItems.map((item) => (
-              <div
-                key={item.name}
-                className="group bg-panel border border-edge hover:border-brand/30 hover:bg-lift transition-all duration-300 flex flex-col md:flex-row overflow-hidden"
-              >
-                {/* Imagem topo (mobile) / esquerda (desktop) */}
-                <div className="relative h-48 md:h-auto md:w-52 shrink-0 bg-deep overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 208px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-
-                {/* Conteúdo direita */}
-                <div className="flex flex-col p-6 flex-1 min-w-0">
-                  <div className="w-6 h-[2px] bg-brand mb-4 group-hover:w-14 transition-all duration-500" />
-                  <div className="flex items-start justify-between gap-4 mb-2">
-                    <div>
-                      <span className="text-brand/60 text-[9px] font-semibold tracking-[0.35em]">
-                        {item.tag}
-                      </span>
-                      <h3 className="font-heading font-bold text-xl text-snow mt-1">
-                        {item.name}
-                      </h3>
-                    </div>
-                    <span className="font-heading font-bold text-2xl text-brand shrink-0 pt-4">
-                      {item.price}
-                    </span>
+            {menuItems.map((item, i) => (
+              <Reveal key={item.name} delay={i * 100}>
+                <div className="group bg-panel border border-edge hover:border-brand/30 hover:bg-lift transition-all duration-300 flex flex-col md:flex-row overflow-hidden">
+                  {/* Imagem topo (mobile) / esquerda (desktop) */}
+                  <div className="relative h-48 md:h-auto md:w-52 shrink-0 bg-deep overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 208px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                  <p className="text-ash text-sm leading-relaxed">{item.description}</p>
+
+                  {/* Conteúdo direita */}
+                  <div className="flex flex-col p-6 flex-1 min-w-0">
+                    <div className="w-6 h-[2px] bg-brand mb-4 group-hover:w-14 transition-all duration-500" />
+                    <div className="flex items-start justify-between gap-4 mb-2">
+                      <div>
+                        <span className="text-brand/60 text-[9px] font-semibold tracking-[0.35em]">
+                          {item.tag}
+                        </span>
+                        <h3 className="font-heading font-bold text-xl text-snow mt-1">
+                          {item.name}
+                        </h3>
+                      </div>
+                      <span className="font-heading font-bold text-2xl text-brand shrink-0 pt-4">
+                        {item.price}
+                      </span>
+                    </div>
+                    <p className="text-ash text-sm leading-relaxed">{item.description}</p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
           {/* Full menu CTA */}
-          <div className="text-center mt-14">
+          <Reveal className="text-center mt-14">
             <p className="text-ash text-sm mb-5">E muito mais para descobrir…</p>
             <a
-              href="https://cardápio.app/grill-and-bun"
+              href="https://cardápio.app/grill-and-buclaun"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center border border-brand text-brand text-[11px] font-heading font-semibold tracking-[0.25em] px-10 py-4 hover:bg-brand hover:text-deep transition-all duration-200"
             >
               MENU COMPLETO
             </a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ── CTA BANNER ───────────────────────────────────── */}
       <section className="py-24 bg-surface relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,_rgba(230,57,70,0.06)_0%,_transparent_70%)]" />
-        <div className="relative max-w-7xl mx-auto px-6 text-center">
+        <Reveal className="relative max-w-7xl mx-auto px-6 text-center">
           <p className="text-brand font-heading text-[11px] tracking-[0.45em] mb-4">
             — PRONTO PARA PROVAR? —
           </p>
@@ -330,14 +335,14 @@ export default function Home() {
               COMO CHEGAR
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── CONTACTO ─────────────────────────────────────── */}
       <section id="contacto" className="py-24 bg-deep">
         <div className="max-w-7xl mx-auto px-6">
           {/* Header */}
-          <div className="text-center mb-16">
+          <Reveal className="text-center mb-16">
             <p className="text-brand font-heading text-[11px] tracking-[0.45em] mb-3">
               — ONDE ESTAMOS —
             </p>
@@ -348,12 +353,12 @@ export default function Home() {
               CONTACTO
             </h2>
             <div className="w-12 h-[2px] bg-brand mx-auto mt-6" />
-          </div>
+          </Reveal>
 
           {/* Grid: info + mapa */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
             {/* Info */}
-            <div className="flex flex-col gap-10">
+            <Reveal direction="left" className="flex flex-col gap-10">
               <div>
                 <h4 className="font-heading font-semibold text-snow text-[11px] tracking-[0.25em] mb-4">
                   MORADA
@@ -394,10 +399,13 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-            </div>
+            </Reveal>
 
             {/* Mapa */}
-            <div className="min-h-80 lg:min-h-0 border-4 border-brand overflow-hidden">
+            <Reveal
+              direction="right"
+              className="min-h-80 lg:min-h-0 border-4 border-brand overflow-hidden"
+            >
               <iframe
                 src="https://www.google.com/maps?q=Rua+da+Brasa+42+Lisboa+Portugal&output=embed"
                 width="100%"
@@ -408,7 +416,7 @@ export default function Home() {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Localização Grill and Bun"
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
