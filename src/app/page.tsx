@@ -291,7 +291,7 @@ export default function Home() {
           <Reveal className="text-center mt-14">
             <p className="text-ash text-sm mb-5">E muito mais para descobrir…</p>
             <a
-              href="https://cardápio.app/grill-and-buclaun"
+              href="https://cardápio.app/grill-and-bun"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center border border-brand text-brand text-[11px] font-heading font-semibold tracking-[0.25em] px-10 py-4 hover:bg-brand hover:text-deep transition-all duration-200"
